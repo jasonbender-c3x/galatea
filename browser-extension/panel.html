@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Galatea Page Reader</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 12px; background: #11161d; color: #e6edf3; }
+    h2 { font-size: 15px; margin: 0 0 8px; }
+    .row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    button, select, input { background: #1c2430; color: #e6edf3; border: 1px solid #303b4a; border-radius: 6px; padding: 6px 10px; font-size: 12px; }
+    button { cursor: pointer; }
+    button.primary { background: #2563eb; border-color: #2563eb; }
+    .badge { font-size: 11px; padding: 3px 7px; border-radius: 999px; background: #1e293b; color: #93c5fd; }
+    #status { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+    #current-line { background: #161d27; border: 1px solid #263141; border-radius: 8px; padding: 10px; font-size: 13px; line-height: 1.45; min-height: 72px; }
+  </style>
+</head>
+<body>
+  <h2>Galatea Universal Page Reader</h2>
+  <div class="row">
+    <span id="engine-badge" class="badge">Engine: Browser Natural TTS</span>
+  </div>
+  <div class="row">
+    <button id="btn-read" class="primary">Read Page</button>
+    <button id="btn-pause">Pause / Resume</button>
+    <button id="btn-stop">Stop</button>
+  </div>
+  <div class="row">
+    <select id="voice-select" style="flex: 1;"></select>
+    <select id="rate-select">
+      <option value="0.9">0.9x</option>
+      <option value="1.0" selected>1.0x</option>
+      <option value="1.2">1.2x</option>
+      <option value="1.4">1.4x</option>
+    </select>
+  </div>
+  <div class="row">
+    <input id="studio-url" type="text" placeholder="Optional Studio TTS URL (e.g. http://localhost:5000/api/tts)" style="flex: 1;" />
+  </div>
+  <div id="status">Ready. Highlight text or click Read Page.</div>
+  <div id="current-line"></div>
+  <script src="panel.js"></script>
+</body>
+</html>

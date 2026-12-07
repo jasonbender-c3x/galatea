@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Galatea Universal Page Reader",
+  "version": "1.0.0",
+  "description": "Reads any web page, SPA, or custom Galatea surface aloud using studio voices with automatic Chrome Natural TTS fallback.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "tts"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "Open Galatea Page Reader"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
