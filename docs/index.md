@@ -15,6 +15,7 @@ Documentation and IP index for **Galatea**.
 
 - [Collaboration Paper Index](collaboration-paper/README.md)
 - [01 — The 15-Second Creativity Test (Combinatorial Mashups)](collaboration-paper/01-the-15-second-creativity-test.md)
+- [02 — The Async-LLM Radio Sidekick & "Taking an Unnecessary Dump"](collaboration-paper/02-async-llm-sidekick-and-unnecessary-dump.md)
 
 ## Exhibits
 
