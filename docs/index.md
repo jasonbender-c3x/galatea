@@ -11,6 +11,11 @@ Documentation and IP index for **Galatea**.
 - [03 — Tensions, Gaps & MCP Refactoring Priorities](03-tensions-and-mcp-refactor-map.md)
 - [04 — Physical Home Hubs, Sticky Touch & Unified Cast / MCP Architecture](04-physical-hub-sticky-touch-and-unified-cast-mcp.md)
 
+## Collaboration Paper
+
+- [Collaboration Paper Index](collaboration-paper/README.md)
+- [01 — The 15-Second Creativity Test (Combinatorial Mashups)](collaboration-paper/01-the-15-second-creativity-test.md)
+
 ## Exhibits
 
 - [Exhibit A — AI Core Directive (The Kernel V9.31)](exhibits/exhibit-a-ai-core-directive-v9.31.md)
