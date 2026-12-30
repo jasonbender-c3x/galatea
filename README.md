@@ -1,14 +1,22 @@
 # Galatea
 
-Successor project workspace built around focused domain modules, clean Git/Google Cloud workflows, and GitHub Pages documentation.
+Personal developer browser-agent extension (Chrome MV3 Side Panel) + authenticated local execution node.
 
-## Modules
+- **Muse.ai parity**: Side panel (`Alt+Shift+G`), dedicated **Galatea** tab group, multi-tab automation, context menus, approval modes, full activity log, and instant `Esc` / page-click / tab-ungroup takeover.
+- **Full Raw R/W DOM Tree Engine**: Recursive DOM + open Shadow DOM inspection, `[data-galatea-id]` interactive element indexing + visual hint overlays, live `MutationObserver` stream, framework-safe writes, direct DOM/HTML/CSS mutations, rollback stack, and CDP (`chrome.debugger`) pass-through.
+- **Authenticated Local Node (`@galatea/node`)**: Paired-token WebSocket + HTTP hub on `localhost:5177` so any local script, CLI, or MCP client can drive your live Chrome DOM tree and run local commands.
 
-- `docs/` — Architecture notes and GitHub Pages site (`index.md` / site source)
-- `src/` — Domain-scoped modules (planned cleanly without monolithic bloat)
+## Quick Start
 
-## Recovery & Uptime Chain
+```bash
+pnpm install
+pnpm run build
+pnpm test
+pnpm run dev:node
+```
 
-1. **BIOS / Firmware**: Enable AC Power Loss / Power On After Power Fail so power returns automatically.
-2. **OS Power Policy**: Mask sleep/suspend targets on Linux (`debian13`) while keeping display blanking/DPMS separate from system sleep.
-3. **Session & Agent**: Auto-login / persistent session plus auto-starting Desktop Commander agent so the node comes back online unattended.
+Then load `packages/extension/dist` in `chrome://extensions` (Developer mode → **Load unpacked**), open the side panel (`Alt+Shift+G`), and paste the pairing token printed by `galatea-node`.
+
+## Docs & Exhibits
+- Architecture notes, collaboration paper, and historical exhibits live under [`docs/`](docs/index.md).
+- The original December 2026 starter prototype is preserved as an archive in [`docs/exhibits/exhibit-d-galatea-starter-archive.md`](docs/exhibits/exhibit-d-galatea-starter-archive.md).
