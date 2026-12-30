@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Galatea</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="conn-dot"></span>
+        <strong>Galatea</strong>
+      </div>
+      <button id="halt-btn" class="btn danger">Halt (Esc)</button>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <input id="node-url" type="text" placeholder="ws://localhost:5177/ws" />
+        <input id="token-input" type="password" placeholder="Pairing token" />
+      </div>
+      <div class="row">
+        <select id="approval-mode">
+          <option value="auto">Auto (no prompts)</option>
+          <option value="writes" selected>Approve DOM writes</option>
+          <option value="always">Always ask</option>
+        </select>
+        <button id="save-connect" class="btn primary">Connect</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Galatea Tab Group</div>
+      <div class="row">
+        <button id="add-group-btn" class="btn">Add Active Tab</button>
+        <button id="new-tab-btn" class="btn">New Galatea Tab</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Quick DOM Actions</div>
+      <div class="grid">
+        <button id="act-read" class="btn">Read DOM Tree</button>
+        <button id="act-hints" class="btn">Index + Hints</button>
+        <button id="act-clear-hints" class="btn">Clear Hints</button>
+        <button id="act-tables" class="btn">Extract Tables</button>
+        <button id="act-undo" class="btn">Undo Last Write</button>
+      </div>
+    </section>
+
+    <section class="card" id="approvals-card" style="display:none">
+      <div class="section-title">Pending Approvals</div>
+      <div id="approvals-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Direct DOM R/W &amp; CDP Console</div>
+      <textarea id="op-json" rows="5">{"type": "read_tree", "maxDepth": 5, "includeShadowDom": true}</textarea>
+      <div class="row">
+        <button id="run-op-btn" class="btn primary">Execute Op</button>
+      </div>
+      <pre id="op-output" class="output">Ready.</pre>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Activity Log</div>
+      <div id="activity-list" class="activity"></div>
+    </section>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
